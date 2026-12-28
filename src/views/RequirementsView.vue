@@ -76,11 +76,13 @@ function translateRequirementHelp(requirement: string) {
     })
   }
 
-  return requirement === 'writable' && !props.data.htaccess
-    ? t('requirements.help.htaccess')
-    : t(`requirements.help.${requirement}`, {
-        docs: `<a href="https://centralcorp.github.io/" target="_blank" rel="noopener noreferrer">${t('documentation')}</a>`,
-      })
+  if (requirement === 'rewrite' && !props.data.htaccess) {
+    return t('requirements.help.htaccess')
+  }
+
+  return t(`requirements.help.${requirement}`, {
+    docs: `<a href="https://centralcorp.github.io/" target="_blank" rel="noopener noreferrer">${t('documentation')}</a>`,
+  })
 }
 
 function hasRequirementHelp(requirement: string) {
@@ -110,7 +112,7 @@ function getRequirementId(requirement: string) {
       <!-- Summary -->
       <div class="text-center mb-3">
         <span class="badge bg-secondary fs-6">
-          {{ requirementStats.passed }} / {{ requirementStats.total }} requirements met
+          {{ t('requirements.met_count', { passed: requirementStats.passed, total: requirementStats.total }) }}
         </span>
       </div>
 
@@ -118,7 +120,7 @@ function getRequirementId(requirement: string) {
       <ul 
         class="list-group mb-4" 
         role="list" 
-        aria-label="Server requirements checklist"
+        :aria-label="t('requirements.checklist_label')"
       >
         <li
           v-for="(reqStatus, requirement) in data.requirements"
@@ -132,7 +134,7 @@ function getRequirementId(requirement: string) {
             <span 
               class="flex-shrink-0 fs-5 mt-1"
               :class="reqStatus ? 'text-success' : 'text-danger'"
-              :aria-label="reqStatus ? 'Passed' : 'Failed'"
+              :aria-label="reqStatus ? t('requirements.passed') : t('requirements.failed')"
             >
               <BIconCheckCircleFill v-if="reqStatus" aria-hidden="true" />
               <BIconXCircleFill v-else aria-hidden="true" />
@@ -187,7 +189,7 @@ function getRequirementId(requirement: string) {
         >
           <BIconArrowClockwise :class="{ 'spin': loading }" aria-hidden="true" />
           <span class="ms-2">{{ t('requirements.recheck') }}</span>
-          <span v-if="loading" class="visually-hidden">Checking requirements...</span>
+          <span v-if="loading" class="visually-hidden">{{ t('requirements.checking') }}</span>
         </button>
       </div>
     </div>

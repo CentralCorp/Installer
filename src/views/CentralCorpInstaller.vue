@@ -31,7 +31,7 @@ async function refreshRequirements() {
     const response = await baseFetch()
 
     if (!response.requirements) {
-      errors.push(t('error', { error: 'No data in response' }))
+      errors.push(t('error', { error: t('no_data') }))
       step.value = 'error'
       preLoading.value = false
       return
@@ -93,7 +93,7 @@ function clearError(index: number) {
 <template>
   <div>
     <!-- Progress indicator -->
-    <nav aria-label="Installation progress" class="mb-4" v-if="!preLoading && step !== 'error'">
+    <nav :aria-label="t('progress_label')" class="mb-4" v-if="!preLoading && step !== 'error'">
       <ol class="progress-steps list-unstyled d-flex justify-content-center gap-3 mb-0">
         <li 
           v-for="(s, index) in steps" 
@@ -106,7 +106,7 @@ function clearError(index: number) {
           :aria-current="index === currentStepIndex ? 'step' : undefined"
         >
           <span class="step-number" aria-hidden="true">{{ index + 1 }}</span>
-          <span class="step-label">{{ t(`${s === 'requirements' ? 'requirements.recheck' : 'download.title'}`) }}</span>
+          <span class="step-label">{{ t(s === 'requirements' ? 'requirements.step_label' : 'download.title') }}</span>
         </li>
       </ol>
     </nav>
@@ -120,7 +120,7 @@ function clearError(index: number) {
       aria-live="assertive"
     >
       <div class="flex-grow-1">
-        <strong>{{ t('error', { error: '' }).replace(': ', '') }}:</strong> {{ error }}
+        <strong>{{ t('error_prefix') }}</strong> {{ error }}
 
         <div v-if="error.startsWith('cURL error 60:')" class="mt-2 small">
           <i18n-t keypath="help.curl60" tag="span">
@@ -139,7 +139,7 @@ function clearError(index: number) {
         type="button" 
         class="btn-close" 
         @click="clearError(index)"
-        :aria-label="'Dismiss error'"
+        :aria-label="t('dismiss_error')"
       ></button>
     </div>
 

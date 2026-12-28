@@ -5,9 +5,27 @@ import App from './App.vue'
 
 import './assets/app.scss'
 
+const STORAGE_KEY = 'centralcorp-installer-locale'
+const SUPPORTED_LOCALES = ['en', 'fr', 'es', 'de', 'ru']
+
+function resolveInitialLocale(): string {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved && SUPPORTED_LOCALES.includes(saved)) {
+      return saved
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'en'
+}
+
+const initialLocale = resolveInitialLocale()
+document.documentElement.lang = initialLocale
+
 const i18n = createI18n({
   legacy: false,
-  locale: navigator.language ? navigator.language.split('-')[0] : 'en',
+  locale: initialLocale,
   fallbackLocale: 'en',
   messages,
 })
