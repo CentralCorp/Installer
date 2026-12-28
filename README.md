@@ -8,7 +8,7 @@ CentralCorp Installer checks a web hosting environment and downloads the latest 
 
 [![Latest release](https://img.shields.io/github/v/release/CentralCorp/Installer?label=release)](https://github.com/CentralCorp/Installer/releases/latest)
 [![Node.js CI](https://github.com/CentralCorp/Installer/actions/workflows/tests.yml/badge.svg)](https://github.com/CentralCorp/Installer/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3451b2.svg)](LICENSE)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-3451b2.svg)](LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-installation-0ea5e9.svg)](https://centralcorp.github.io/en/install/prerequis)
 
 **[Installation guide](https://centralcorp.github.io/en/install/prerequis)** · **[Panel](https://github.com/CentralCorp/centralpanel-v2)** · **[Launcher](https://github.com/CentralCorp/CentralCorp-Launcher)** · **[Latest release](https://github.com/CentralCorp/Installer/releases/latest)**
@@ -71,4 +71,4 @@ npm run package
 
 ## License
 
-CentralCorp Installer is distributed under the [MIT License](LICENSE). The repository license permits use, modification and distribution, including commercial use, provided the copyright and permission notice are retained.
+CentralCorp Installer modifications and additions are distributed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (source-available, non-commercial use only). Using CentralCorp's code to produce a product or service for sale requires explicit written permission from CentralCorp. Original upstream installer code remains licensed under the MIT License (`Copyright (c) 2019-2020 Azuriom`) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

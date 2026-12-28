@@ -2,7 +2,7 @@
   "name": "Centralcorp-installer",
   "version": "2.0.0-preview.4",
   "description": "Installer and hosting checks for the self-hosted CentralCorp Minecraft Launcher Panel.",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
