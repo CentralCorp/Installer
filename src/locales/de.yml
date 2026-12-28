@@ -1,0 +1,53 @@
+title: 'Installation'
+page_title: 'Installation - CentralCorp Panel'
+loading: 'Laden...'
+continue: 'Weiter'
+error: 'Ein Fehler ist aufgetreten: {error}'
+error_prefix: 'Fehler:'
+no_data: 'Keine Daten in der Antwort'
+dismiss_error: 'Fehler schließen'
+skip_to_main: 'Zum Hauptinhalt springen'
+language_selection: 'Sprachauswahl'
+select_language: 'Sprache auswählen'
+logo_alt: 'CentralCorp Panel Logo'
+progress_label: 'Installationsfortschritt'
+welcome: 'CentralCorp Panel ist das Verwaltungspanel für CentralCorp Launcher'
+copyright: 'Copyright © {year} CentralCorp - Alle Rechte vorbehalten.'
+unknown: 'Unbekannt'
+
+documentation: 'Dokumentation'
+
+help:
+  curl60: 'Befolgen Sie die Schritte in der {docs}, um dieses Problem zu beheben. Pfad der php.ini: {path}'
+
+requirements:
+  step_label: 'Voraussetzungen'
+  checklist_label: 'Prüfliste der Servervoraussetzungen'
+  passed: 'Erfüllt'
+  failed: 'Fehlgeschlagen'
+  checking: 'Voraussetzungen werden geprüft...'
+  met_count: '{passed} / {total} Voraussetzungen erfüllt'
+  php: 'PHP {version} oder höher'
+  writable: 'Schreibberechtigung'
+  rewrite: 'URL-Umschreibung aktiviert'
+  extension: 'Erweiterung {extension}'
+  function: 'Funktion {function} aktiviert'
+
+  help:
+    writable: 'Sie können diesen Befehl ausführen, um Schreibrechte zu gewähren: `{command}`.'
+    rewrite: 'Folgen Sie den Anweisungen in unserer {docs}, um die URL-Umschreibung zu aktivieren.'
+    htaccess: 'Die Datei `.htaccess` oder `public/.htaccess` fehlt. Stellen Sie sicher, dass versteckte Dateien aktiviert sind und die Datei vorhanden ist.'
+    extension: 'Sie können diesen Befehl ausführen, um fehlende PHP-Erweiterungen zu installieren: `{command}`.\n Starten Sie anschließend Apache oder Nginx neu.'
+    function: 'Diese Funktion kann in der Datei php.ini (`{path}`) über den Wert `disable_functions` aktiviert werden. Bei Shared Hosting wenden Sie sich gegebenenfalls an den Support.'
+
+  missing: 'Ihr Server erfüllt nicht die erforderlichen Voraussetzungen für die Installation von CentralCorp Panel.'
+  recheck: 'Erneut prüfen'
+  success: 'Ihr Server erfüllt alle Voraussetzungen für die Installation von CentralCorp Panel. Sie können fortfahren!'
+
+download:
+  title: 'Download'
+  info: 'CentralCorp Panel kann jetzt heruntergeladen werden. Dieser Vorgang kann einige Minuten dauern...'
+  go: 'Herunterladen'
+  downloading: 'Wird heruntergeladen...'
+  progress_label: 'Download läuft'
+  please_wait: 'Bitte warten...'

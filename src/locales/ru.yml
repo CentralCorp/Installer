@@ -1,0 +1,53 @@
+title: 'Установка'
+page_title: 'Установка - CentralCorp Panel'
+loading: 'Загрузка...'
+continue: 'Продолжить'
+error: 'Произошла ошибка: {error}'
+error_prefix: 'Ошибка:'
+no_data: 'Нет данных в ответе'
+dismiss_error: 'Скрыть ошибку'
+skip_to_main: 'Перейти к основному содержимому'
+language_selection: 'Выбор языка'
+select_language: 'Выберите язык'
+logo_alt: 'Логотип CentralCorp Panel'
+progress_label: 'Ход установки'
+welcome: 'CentralCorp Panel — панель управления для CentralCorp Launcher'
+copyright: 'Copyright © {year} CentralCorp - Все права защищены.'
+unknown: 'Неизвестно'
+
+documentation: 'Документация'
+
+help:
+  curl60: 'Следуйте инструкциям в {docs}, чтобы устранить эту проблему. Путь к php.ini: {path}'
+
+requirements:
+  step_label: 'Требования'
+  checklist_label: 'Список требований сервера'
+  passed: 'Пройдено'
+  failed: 'Ошибка'
+  checking: 'Проверка требований...'
+  met_count: 'Выполнено требований: {passed} / {total}'
+  php: 'PHP {version} или выше'
+  writable: 'Права на запись'
+  rewrite: 'Перезапись URL включена'
+  extension: 'Расширение {extension}'
+  function: 'Функция {function} включена'
+
+  help:
+    writable: 'Попробуйте выполнить эту команду для выдачи прав на запись: `{command}`.'
+    rewrite: 'Следуйте инструкциям в нашей {docs}, чтобы включить перезапись URL.'
+    htaccess: 'Файл `.htaccess` или `public/.htaccess` отсутствует. Убедитесь, что отображение скрытых файлов включено и файл присутствует.'
+    extension: 'Попробуйте выполнить эту команду для установки недостающих расширений PHP: `{command}`.\n После этого перезапустите Apache или Nginx.'
+    function: 'Эту функцию можно включить в файле php.ini (`{path}`), изменив параметр `disable_functions`. На виртуальном хостинге может потребоваться обратиться в поддержку.'
+
+  missing: 'Ваш сервер не соответствует необходимым требованиям для установки CentralCorp Panel.'
+  recheck: 'Проверить снова'
+  success: 'Ваш сервер соответствует всем требованиям для установки CentralCorp Panel, можно продолжить установку!'
+
+download:
+  title: 'Загрузка'
+  info: 'CentralCorp Panel готов к загрузке. Эта операция может занять несколько минут...'
+  go: 'Скачать'
+  downloading: 'Загрузка...'
+  progress_label: 'Идёт загрузка'
+  please_wait: 'Пожалуйста, подождите...'

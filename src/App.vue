@@ -5,41 +5,57 @@ import { useI18n } from 'vue-i18n'
 const { t, locale } = useI18n()
 const currentYear = new Date().getFullYear()
 
+const STORAGE_KEY = 'centralcorp-installer-locale'
+
 const languages = [
-  { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'fr', label: 'Français', flag: '🇫🇷' },
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'es', label: 'Español' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'ru', label: 'Русский' },
 ]
+
+function syncDocumentMeta() {
+  document.documentElement.lang = String(locale.value || 'en')
+  document.title = t('page_title')
+}
 
 function setLanguage(code: string) {
   locale.value = code
+  try {
+    window.localStorage.setItem(STORAGE_KEY, code)
+  } catch {
+    // ignore storage errors
+  }
+  syncDocumentMeta()
 }
+
+syncDocumentMeta()
 </script>
 
 <template>
   <div id="app" class="min-vh-100 d-flex flex-column">
     <a href="#main-content" class="visually-hidden-focusable skip-link">
-      Skip to main content
+      {{ t('skip_to_main') }}
     </a>
 
     <!-- Language selector -->
-    <nav class="language-nav py-2" aria-label="Language selection">
+    <nav class="language-nav py-2" :aria-label="t('language_selection')">
       <div class="container">
         <div class="d-flex justify-content-end">
-          <div class="btn-group btn-group-sm" role="group" aria-label="Select language">
-            <button
-              v-for="lang in languages"
-              :key="lang.code"
-              type="button"
-              class="btn"
-              :class="locale === lang.code ? 'btn-primary' : 'btn-outline-secondary'"
-              @click="setLanguage(lang.code)"
-              :aria-pressed="locale === lang.code"
-              :title="lang.label"
+          <div class="d-flex align-items-center gap-2">
+            <label for="installer-lang-select" class="visually-hidden">{{ t('select_language') }}</label>
+            <select
+              id="installer-lang-select"
+              class="form-select form-select-sm w-auto"
+              :value="locale"
+              :aria-label="t('select_language')"
+              @change="setLanguage(($event.target as HTMLSelectElement).value)"
             >
-              <span aria-hidden="true">{{ lang.flag }}</span>
-              <span class="ms-1 d-none d-sm-inline">{{ lang.code.toUpperCase() }}</span>
-              <span class="visually-hidden">{{ lang.label }}</span>
-            </button>
+              <option v-for="lang in languages" :key="lang.code" :value="lang.code">
+                {{ lang.label }}
+              </option>
+            </select>
           </div>
         </div>
       </div>
@@ -54,7 +70,7 @@ function setLanguage(code: string) {
                 <header class="text-center mb-4">
                   <img 
                     src="https://centralcorp.github.io/img/panel.png" 
-                    alt="CentralCorp Panel Logo" 
+                    :alt="t('logo_alt')" 
                     class="mb-3" 
                     width="280"
                     height="auto"

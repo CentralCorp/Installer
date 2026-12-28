@@ -1,16 +1,32 @@
 title: 'Installation'
+page_title: 'Installation - CentralCorp Panel'
 loading: 'Chargement...'
 continue: 'Continuer'
 error: 'Une erreur est survenue : {error}'
+error_prefix: 'Erreur :'
+no_data: 'Aucune donnée dans la réponse'
+dismiss_error: "Fermer l'erreur"
+skip_to_main: 'Aller au contenu principal'
+language_selection: 'Sélection de la langue'
+select_language: 'Choisir la langue'
+logo_alt: 'Logo CentralCorp Panel'
+progress_label: "Progression de l'installation"
 welcome: "CentralCorp Panel est l'outil de gestion du CentralCorp Launcher"
 copyright: 'Copyright © {year} CentralCorp - Tous droits réservés.'
 unknown: 'Inconnu'
-docs: 'documentation'
+
+documentation: 'Documentation'
 
 help:
   curl60: 'Vous pouvez suivre les étapes dans la {docs} pour corriger ce problème. Chemin du fichier php.ini : {path}'
 
 requirements:
+  step_label: 'Pré-requis'
+  checklist_label: 'Liste des pré-requis serveur'
+  passed: 'Validé'
+  failed: 'Échec'
+  checking: 'Vérification des pré-requis...'
+  met_count: '{passed} / {total} pré-requis satisfaits'
   php: 'PHP {version} ou plus récent'
   writable: 'Droits en écriture'
   rewrite: "Réécriture d'URL activée"
@@ -20,7 +36,7 @@ requirements:
   help:
     writable: "Vous pouvez essayer de faire cette commande pour autoriser l'écriture : `{command}`."
     rewrite: "Vous pouvez suivre les instructions dans notre {docs} pour activer la réécriture d'URL."
-    htaccess: "Le fichier `.htaccess` or `public/.htaccess` est manquant. Assurez-vous d'avoir activé les fichiers cachés et que le fichier est bien présent."
+    htaccess: "Le fichier `.htaccess` ou `public/.htaccess` est manquant. Assurez-vous d'avoir activé les fichiers cachés et que le fichier est bien présent."
     extension: 'Vous pouvez essayer de faire cette commande pour installer les extensions PHP manquantes : `{command}`\n Une fois fait, redémarrez Apache ou Nginx.'
     function: 'Cette fonction peut être activée dans le fichier php.ini (`{path}`), en modifiant la valeur de `disable_functions`. Sur un hébergement web mutualisé, vous devrez peut être contacter leur support.'
 
@@ -32,3 +48,6 @@ download:
   title: 'Téléchargement'
   info: 'CentralCorp Panel peut maintenant être téléchargé, cette opération peut durer quelques minutes...'
   go: 'Télécharger'
+  downloading: 'Téléchargement...'
+  progress_label: 'Téléchargement en cours'
+  please_wait: 'Veuillez patienter...'

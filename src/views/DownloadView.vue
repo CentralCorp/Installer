@@ -36,7 +36,7 @@ defineProps<{ loading: boolean }>()
     >
       <template v-if="loading">
         <BIconArrowRepeat class="spin me-2" aria-hidden="true" />
-        <span>Downloading...</span>
+        <span>{{ t('download.downloading') }}</span>
       </template>
       <template v-else>
         <BIconCloudDownloadFill class="me-2" aria-hidden="true" />
@@ -51,12 +51,12 @@ defineProps<{ loading: boolean }>()
           class="progress-bar progress-bar-striped progress-bar-animated" 
           role="progressbar" 
           style="width: 100%"
-          aria-label="Download in progress"
+          :aria-label="t('download.progress_label')"
         ></div>
       </div>
       <p class="text-muted small mt-2 mb-0">
-        <span class="visually-hidden">Download in progress.</span>
-        Please wait...
+        <span class="visually-hidden">{{ t('download.progress_label') }}</span>
+        {{ t('download.please_wait') }}
       </p>
     </div>
   </div>
