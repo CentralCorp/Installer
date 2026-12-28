@@ -27,7 +27,7 @@
  *
  * @author CentralCorp
  */
-$installerVersion = '2.0.0-preview.3';
+$installerVersion = '2.0.0-preview.4';
 $panelRepository = 'CentralCorp/centralpanel-v2';
 $panelBranch = 'v2-opti';
 
