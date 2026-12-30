@@ -15,7 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import archiver from 'archiver';
+import { ZipArchive } from 'archiver';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -119,7 +119,7 @@ if (fs.existsSync(OUTPUT_ZIP)) {
 }
 
 const output = fs.createWriteStream(OUTPUT_ZIP);
-const archive = archiver('zip', { zlib: { level: 9 } });
+const archive = new ZipArchive({ zlib: { level: 9 } });
 
 output.on('close', () => {
     const sizeMB = (archive.pointer() / 1024 / 1024).toFixed(2);
