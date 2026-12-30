@@ -172,13 +172,15 @@ function request_input($key, $default = null)
             $requestContent = json_decode(file_get_contents('php://input'), true);
         }
 
-        if ($requestContent) {
+        if (is_array($requestContent)) {
             $value = array_get($requestContent, $key);
 
             if ($value !== null) {
                 return $value;
             }
         }
+
+        return $default;
     }
 
     return array_get($_GET, $key, $default);
@@ -210,6 +212,26 @@ function send_json_response($data = null, $status = 200)
 }
 
 /**
+ * Validate that a remote URL uses HTTPS and targets an allowed GitHub host.
+ *
+ * @param  string  $url
+ * @return string
+ */
+function validate_github_https_url($url)
+{
+    $parts = is_string($url) ? parse_url($url) : false;
+    $scheme = isset($parts['scheme']) ? strtolower($parts['scheme']) : '';
+    $host = isset($parts['host']) ? strtolower($parts['host']) : '';
+    $allowedHosts = ['github.com', 'objects.githubusercontent.com', 'api.github.com'];
+
+    if ($scheme !== 'https' || !in_array($host, $allowedHosts, true)) {
+        throw new RuntimeException('Blocked download URL: only HTTPS URLs on allowed GitHub hosts are permitted.');
+    }
+
+    return $url;
+}
+
+/**
  * Read the given url as a string.
  *
  * @param  string  $url
@@ -219,10 +241,16 @@ function send_json_response($data = null, $status = 200)
  */
 function read_url($url, $curlOptions = null)
 {
+    validate_github_https_url($url);
+
     $ch = curl_init($url);
 
     curl_setopt_array($ch, [
         CURLOPT_CONNECTTIMEOUT => 150,
+        CURLOPT_TIMEOUT => 300,
+        CURLOPT_MAXREDIRS => 5,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
         CURLOPT_HTTPHEADER => [
             'User-Agent: CentralCorp Panel Installer v1',
         ],
@@ -241,6 +269,7 @@ function read_url($url, $curlOptions = null)
 
     if ($errno || $response === false) {
         $error = curl_error($ch);
+        curl_close($ch);
 
         throw new RuntimeException("cURL error {$errno}: {$error}");
     }
@@ -248,6 +277,8 @@ function read_url($url, $curlOptions = null)
     $statusCode = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 
     if ($statusCode >= 400) {
+        curl_close($ch);
+
         throw new RuntimeException("HTTP code {$statusCode} returned for '{$url}'.", $statusCode);
     }
 
@@ -421,11 +452,6 @@ function is_windows()
     return stripos(PHP_OS, 'WIN') === 0;
 }
 
-if (array_get($_GET, 'phpinfo') === '') {
-    phpinfo();
-    exit();
-}
-
 // If the panel has already been extracted and this entry point still exists, delegate directly to Laravel.
 if (
     file_exists(__DIR__ . '/vendor/autoload.php')
@@ -486,11 +512,23 @@ if (
 
         $action = request_input('action');
 
-        if (request_method() !== 'POST') {
+        if (in_array(request_method(), ['GET', 'HEAD'], true)) {
             send_json_response($data);
         }
 
+        if (request_method() !== 'POST') {
+            send_json_response(['message' => 'Method not allowed.'], 405);
+        }
+
+        if (array_get($_SERVER, 'HTTP_X_REQUESTED_WITH') !== 'XMLHttpRequest') {
+            send_json_response(['message' => 'Missing required X-Requested-With header.'], 403);
+        }
+
         if ($action === 'download') {
+            if ($extracted || file_exists(__DIR__ . '/vendor/autoload.php') || file_exists(__DIR__ . '/.env')) {
+                send_json_response(['message' => 'CentralCorp Panel is already installed.'], 403);
+            }
+
             // Resolve the latest release from CentralCorp/centralpanel-v2 targeting branch v2-opti
             $release = resolve_panel_release($panelRepository, $panelBranch);
             $asset = find_panel_asset($release);
@@ -501,6 +539,8 @@ if (
                 );
             }
 
+            validate_github_https_url($asset->browser_download_url);
+
             $file = __DIR__ . '/' . basename($asset->name);
 
             // Download archive
@@ -510,17 +550,24 @@ if (
                 throw new RuntimeException('The file was not downloaded.');
             }
 
-            // Verify SHA-256 checksum when provided alongside the release asset
+            // Verify SHA-256 checksum (fail closed when missing or malformed)
             $hashAsset = find_panel_hash_asset($release, $asset->name);
-            if ($hashAsset !== null) {
-                $hashContent = trim(read_url($hashAsset->browser_download_url));
-                if (preg_match('/^([a-f0-9]{64})\b/i', $hashContent, $hashMatches)) {
-                    $actualHash = hash_file('sha256', $file);
-                    if (!is_string($actualHash) || !hash_equals(strtolower($hashMatches[1]), strtolower($actualHash))) {
-                        @unlink($file);
-                        throw new RuntimeException('Downloaded archive SHA-256 checksum mismatch.');
-                    }
-                }
+            if ($hashAsset === null) {
+                @unlink($file);
+                throw new RuntimeException('Missing SHA-256 checksum asset for downloaded archive.');
+            }
+
+            validate_github_https_url($hashAsset->browser_download_url);
+            $hashContent = trim(read_url($hashAsset->browser_download_url));
+            if (!preg_match('/^([a-f0-9]{64})\b/i', $hashContent, $hashMatches)) {
+                @unlink($file);
+                throw new RuntimeException('Malformed SHA-256 checksum asset for downloaded archive.');
+            }
+
+            $actualHash = hash_file('sha256', $file);
+            if (!is_string($actualHash) || !hash_equals(strtolower($hashMatches[1]), strtolower($actualHash))) {
+                @unlink($file);
+                throw new RuntimeException('Downloaded archive SHA-256 checksum mismatch.');
             }
 
             // Extract
@@ -529,6 +576,44 @@ if (
             if (($status = $zip->open($file)) !== true) {
                 @unlink($file);
                 throw new RuntimeException('Unable to open zip: ' . $status . '.');
+            }
+
+            // Validate entries against Zip Slip and Unix symlinks before extraction
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $entryName = $zip->getNameIndex($i);
+                if ($entryName === false) {
+                    $zip->close();
+                    @unlink($file);
+                    throw new RuntimeException('Unable to inspect archive entry.');
+                }
+
+                if (str_contains($entryName, "\0")) {
+                    $zip->close();
+                    @unlink($file);
+                    throw new RuntimeException('Archive contains a null byte in an entry path.');
+                }
+
+                $normalized = str_replace('\\', '/', $entryName);
+                if (
+                    str_starts_with($normalized, '/')
+                    || preg_match('/^[a-zA-Z]:/', $normalized) === 1
+                    || in_array('..', explode('/', $normalized), true)
+                ) {
+                    $zip->close();
+                    @unlink($file);
+                    throw new RuntimeException("Archive contains an unsafe entry path: {$entryName}");
+                }
+
+                $opsys = 0;
+                $attr = 0;
+                if ($zip->getExternalAttributesIndex($i, $opsys, $attr) && $opsys === ZipArchive::OPSYS_UNIX) {
+                    $mode = ($attr >> 16) & 0170000;
+                    if ($mode === 0120000) {
+                        $zip->close();
+                        @unlink($file);
+                        throw new RuntimeException("Archive contains a disallowed symlink entry: {$entryName}");
+                    }
+                }
             }
 
             if (!$zip->extractTo(__DIR__)) {
@@ -541,7 +626,9 @@ if (
             $finalHtaccess = __DIR__ . '/.htaccess';
 
             // Define the content of the .htaccess file
-            $htaccessContent = "<IfModule mod_rewrite.c>
+            $htaccessContent = "Options -Indexes
+
+<IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews
     </IfModule>
@@ -552,20 +639,20 @@ if (
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Empecher l'accès aux fichiers sensibles
-    RewriteRule ^(.env|composer.json|package.json)$ - [F,L]
+    # Empecher l'acces aux fichiers et dossiers sensibles
+    RewriteRule (^|/)(\\.env(\\..*)?|\\.git(/.*)?|composer\\..*|package(-lock)?\\.json|storage(/.*)?|bootstrap/cache(/.*)?)$ - [F,L,NC]
+    RewriteRule \\.(sql|bak|log)$ - [F,L,NC]
 
     # Rediriger vers le dossier public
-    RewriteCond %{REQUEST_FILENAME} -d [OR]
-    RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^ ^$1 [N]
+    RewriteRule ^$ public/index.php [L]
 
-    RewriteCond %{REQUEST_URI} (\.\w+$) [NC]
-    RewriteRule ^(.*)$ public/$1
+    RewriteCond %{REQUEST_URI} (\\.\\w+$) [NC]
+    RewriteCond %{REQUEST_URI} !/public/ [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
 
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ server.php [L]
+    RewriteRule ^ public/index.php [L]
 </IfModule>";
 
             // Write the .htaccess file

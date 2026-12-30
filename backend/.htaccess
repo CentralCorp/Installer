@@ -1,9 +1,15 @@
+Options -Indexes
+
 <IfModule mod_rewrite.c>
    RewriteEngine on
+
+   # Block access to sensitive files and directories
+   RewriteRule (^|/)(\.env(\..*)?|\.git(/.*)?|composer\..*|storage(/.*)?|bootstrap/cache(/.*)?)$ - [F,L,NC]
+   RewriteRule \.(sql|bak|log)$ - [F,L,NC]
 
    # Serve frontend assets from public/assets
    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
 
-   RewriteRule ^$ public/ [L]
+   RewriteRule ^$ public/index.php [L]
    RewriteRule ^([^/]+)$ public/$1 [L]
 </IfModule>

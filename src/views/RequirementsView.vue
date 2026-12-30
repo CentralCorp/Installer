@@ -32,11 +32,25 @@ function nextStep() {
   emit('next')
 }
 
-function markdownify(text: string) {
+const DOCS_LINK_PLACEHOLDER = '__CENTRALCORP_DOCS_LINK__'
+
+function escapeHtml(text: string): string {
   return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function markdownify(text: string) {
+  const escapedDocsLink = `<a href="https://centralcorp.github.io/" target="_blank" rel="noopener noreferrer">${escapeHtml(t('documentation'))}</a>`
+
+  return escapeHtml(text)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\\n/g, '<br>')
+    .replace(DOCS_LINK_PLACEHOLDER, escapedDocsLink)
 }
 
 function translateRequirement(requirement: string) {
@@ -81,7 +95,7 @@ function translateRequirementHelp(requirement: string) {
   }
 
   return t(`requirements.help.${requirement}`, {
-    docs: `<a href="https://centralcorp.github.io/" target="_blank" rel="noopener noreferrer">${t('documentation')}</a>`,
+    docs: DOCS_LINK_PLACEHOLDER,
   })
 }
 
