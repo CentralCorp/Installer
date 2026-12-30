@@ -27,9 +27,9 @@
  *
  * @author CentralCorp
  */
-$installerVersion = '2.0.0-preview.4';
+$installerVersion = '27.1.0';
 $panelRepository = 'CentralCorp/centralpanel-v2';
-$panelBranch = 'v2-opti';
+$panelBranch = 'main';
 
 $minPhpVersion = '8.2';
 
@@ -371,9 +371,20 @@ function resolve_panel_release($repository, $branch)
     $headers = [
         CURLOPT_HTTPHEADER => [
             'Accept: application/vnd.github+json',
-            'User-Agent: CentralCorp Panel Installer v2',
+            'User-Agent: CentralCorp Panel Installer 27.1.0',
         ],
     ];
+
+    // Pass 0: prefer the repository's official latest non-prerelease release when it has a panel-*.zip asset.
+    try {
+        $latestJson = read_url("https://api.github.com/repos/{$repository}/releases/latest", $headers);
+        $latest = json_decode($latestJson);
+        if (is_object($latest) && empty($latest->draft) && empty($latest->prerelease) && find_panel_asset($latest) !== null) {
+            return $latest;
+        }
+    } catch (Throwable $e) {
+        // Fall through to full releases scan.
+    }
 
     $json = read_url("https://api.github.com/repos/{$repository}/releases?per_page=30", $headers);
     $releases = json_decode($json);
@@ -393,14 +404,14 @@ function resolve_panel_release($repository, $branch)
         }
     }
 
-    // Pass 2: newest v2.x release whose tag belongs to $branch history (handles direct tag pushes).
+    // Pass 2: newest non-draft release whose tag belongs to $branch history (handles direct tag pushes).
     foreach ($releases as $release) {
         if (!empty($release->draft) || find_panel_asset($release) === null) {
             continue;
         }
 
         $tag = (string) ($release->tag_name ?? '');
-        if (!str_starts_with(ltrim($tag, 'vV'), '2.')) {
+        if ($tag === '') {
             continue;
         }
 
