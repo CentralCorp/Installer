@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/logo.png" alt="CentralCorp Panel Installer logo" width="680">
+  <img src="https://centralcorp.github.io/img/panel.png" alt="CentralCorp Panel Installer logo" width="680">
 </p>
 
 # CentralCorp Installer
