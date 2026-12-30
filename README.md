@@ -4,71 +4,44 @@
 
 # CentralCorp Installer
 
-CentralCorp Installer checks a web hosting environment and downloads the latest compatible release of CentralCorp Panel. It is the deployment helper for the self-hosted CentralCorp Minecraft Launcher Panel ecosystem.
+**CentralCorp Installer** is the guided deployment helper for **[CentralCorp Panel v2](https://github.com/CentralCorp/centralpanel-v2)**. Built with **Vue.js 3** and **PHP**, it checks your hosting environment, downloads the latest compatible panel release, and launches the setup wizard in **5 languages** (`EN`, `FR`, `ES`, `DE`, `RU`).
 
-[![Latest release](https://img.shields.io/github/v/release/CentralCorp/Installer?label=release)](https://github.com/CentralCorp/Installer/releases/latest)
-[![Node.js CI](https://github.com/CentralCorp/Installer/actions/workflows/tests.yml/badge.svg)](https://github.com/CentralCorp/Installer/actions/workflows/tests.yml)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-3451b2.svg)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-installation-0ea5e9.svg)](https://centralcorp.github.io/en/install/prerequis)
+<p align="center">
+  <a href="https://github.com/CentralCorp/Installer/releases/latest"><img src="https://img.shields.io/github/v/release/CentralCorp/Installer?include_prereleases&label=release" alt="Latest release"></a>
+  <a href="https://centralcorp.github.io/en/install/step3"><img src="https://img.shields.io/badge/docs-Installation%20Guide-0ea5e9.svg" alt="Documentation"></a>
+  <a href="https://discord.gg/VCmNXHvf77"><img src="https://img.shields.io/badge/Discord-Join%20Server-5865F2.svg?logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-3451b2.svg" alt="License"></a>
+</p>
 
-**[Installation guide](https://centralcorp.github.io/en/install/prerequis)** · **[Panel](https://github.com/CentralCorp/centralpanel-v2)** · **[Launcher](https://github.com/CentralCorp/CentralCorp-Launcher)** · **[Latest release](https://github.com/CentralCorp/Installer/releases/latest)**
+**[Installation Guide](https://centralcorp.github.io/en/install/step3)** · **[Panel v2](https://github.com/CentralCorp/centralpanel-v2)** · **[Launcher](https://github.com/CentralCorp/CentralCorp-Launcher)** · **[Discord Support](https://discord.gg/VCmNXHvf77)**
 
-![CentralCorp Installer requirements and panel deployment screen](https://centralcorp.github.io/img/installer.png)
+![CentralCorp Installer screen](https://centralcorp.github.io/img/v2/en/installer.webp)
 
-## What does it do?
+## Features
 
-The installer provides a Vue interface backed by a PHP entry point. It:
-
-- checks PHP 8.2 or newer;
-- verifies required PHP extensions and functions;
-- checks write permissions and URL rewriting support;
-- retrieves the latest `panel-*.zip` asset from CentralCorp Panel releases;
-- downloads, extracts and prepares the panel files;
-- redirects the operator to the panel setup process.
-
-It installs the web panel, not the Electron Minecraft launcher itself. Launcher configuration and compilation remain separate documented steps.
-
-## Requirements
-
-- a web server executing PHP 8.2 or newer;
-- the PHP extensions reported by the requirements screen;
-- writable hosting storage;
-- outbound HTTPS access to retrieve the panel release;
-- a database supported by CentralCorp Panel for the subsequent setup.
-
-See the [CentralCorp prerequisites](https://centralcorp.github.io/en/install/prerequis) before deployment.
+- Checks **PHP 8.2+**, required extensions, writable directories, and URL rewriting.
+- Downloads and extracts the latest compatible `panel-*.zip` release automatically.
+- Multilingual interface (**English** default, French, Spanish, German, Russian).
+- Hands off smoothly to the CentralCorp Panel v2 setup wizard (**SQLite** ready out of the box, or **MySQL / MariaDB** recommended for long-term deployments).
 
 ## Installation
 
-Download `installer.zip` from the [latest Installer release](https://github.com/CentralCorp/Installer/releases/latest), upload it to the target web root and extract it. Open the installation URL in a browser, resolve any failed requirement, then continue to the panel download.
+1. Download `installer.zip` from the **[latest release](https://github.com/CentralCorp/Installer/releases/latest)**.
+2. Upload and extract it into your web root.
+3. Open your site URL in a browser and follow the steps.
 
-The complete hosting workflow is documented in [Install CentralCorp web panel](https://centralcorp.github.io/en/install/step3).
+For the full beginner tutorial, see the **[CentralCorp Panel Installation Guide](https://centralcorp.github.io/en/install/step3)**.
 
 ## Development
 
 ```bash
 npm install
 npm run dev
-```
-
-Available verification and production commands include:
-
-```bash
 npm run type-check
 npm run build
-npm run lint
 npm run package
 ```
 
-`npm run package` builds the Vue frontend, copies hashed assets into the PHP backend and creates `installer.zip`. The packaging command rewrites generated asset references and should be reviewed in a clean worktree after use.
-
-## CentralCorp ecosystem
-
-- [Website and documentation](https://github.com/CentralCorp/centralcorp.github.io) — product pages and installation guides
-- [CentralCorp Launcher](https://github.com/CentralCorp/CentralCorp-Launcher) — customizable player application
-- [CentralCorp Panel](https://github.com/CentralCorp/centralpanel-v2) — self-hosted Minecraft Launcher Panel
-- [CentralCorp Installer](https://github.com/CentralCorp/Installer) — this hosting and deployment helper
-
 ## License
 
-CentralCorp Installer modifications and additions are distributed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (source-available, non-commercial use only). Using CentralCorp's code to produce a product or service for sale requires explicit written permission from CentralCorp. Original upstream installer code remains licensed under the MIT License (`Copyright (c) 2019-2020 Azuriom`) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+CentralCorp Installer modifications and additions are licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)** (source-available, non-commercial use only). Original upstream installer code remains licensed under the MIT License — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
