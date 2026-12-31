@@ -133,7 +133,3 @@ software under these terms.
 
 **Use** means anything you do with the software requiring one
 of your licenses.
-
-## Upstream / Third-Party Code
-
-CentralCorp modifications and additions are licensed under the PolyForm Noncommercial License 1.0.0 above. Original upstream installer code remains licensed under the MIT License (Copyright (c) 2019-2020 Azuriom) — see `THIRD_PARTY_NOTICES.md`.

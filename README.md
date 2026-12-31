@@ -44,4 +44,8 @@ npm run package
 
 ## License
 
-CentralCorp Installer modifications and additions are licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)** (source-available, non-commercial use only). Original upstream installer code remains licensed under the MIT License — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+CentralCorp Installer modifications and additions are licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)** with a separate **[Game Server Additional Permission](ADDITIONAL-PERMISSIONS.md)** granted by CentralCorp (original upstream installer code remains licensed under the MIT License — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)):
+
+- ✅ Allowed: operating a free-to-access Minecraft / game server, even with a store, paid ranks, cosmetics, or donations.
+- ✅ Allowed: distributing the compiled launcher free of charge to players of that server.
+- ❌ Forbidden: selling, reselling, renting, directly monetizing, or offering as a paid SaaS the software or any fork/derivative version.
